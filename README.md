@@ -1,5 +1,7 @@
 # Global Robot Localisation using Vision (ROS2 + ArUco)
 
+![Lab setup: overhead cameras above the robot field](docs/images/lab-setup.jpg)
+
 Vision-based localisation system for multiple robots using overhead cameras, ArUco markers, OpenCV, ROS2, and MQTT.
 
 > **How it works:** Two overhead cameras film the field. ArUco calibration markers (IDs 0–5) are placed at fixed positions to compute a homography — a pixel-to-world coordinate mapping. Robots carry their own ArUco markers (IDs 10+). Their positions are detected in real time and published to a cloud MQTT broker. See [`docs/architecture.md`](docs/architecture.md) for the architectual design.
@@ -234,6 +236,17 @@ sudo systemctl status control-api   # is the control API up?
 crontab -l                          # shows the FTP cronjob
 cat /tmp/localisation.lock          # exists only when main.py is running
 ```
+
+---
+
+## Gallery
+
+| | |
+|---|---|
+| ![Live ArUco detection from the overhead camera](docs/images/aruco-detection.jpg) | ![Dashboard map with tracked robots](docs/images/dashboard-map.jpg) |
+| Live ArUco detection: robot markers are labelled with their ID | Dashboard map showing robot positions and headings |
+| ![Homography of both cameras stitched into one top view](docs/images/stitched-top-view.jpg) | ![Two USB cameras on the ceiling mount](docs/images/camera-mount.jpg) |
+| Homography of both cameras, stitched into one top-down view | The two USB cameras on the ceiling mount |
 
 ---
 
